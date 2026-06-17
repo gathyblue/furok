@@ -1,0 +1,526 @@
+{
+  "falak": {
+    "kulso_fal_uj_epulet": {
+      "nev": "Külső fal - új épület",
+      "leiras": "Modern, magas hőszigetelő képességű külső falszerkezet",
+      "retegek": [
+        {
+          "sorrend": 1,
+          "anyag": "Gipszkarton",
+      "vastagsag_mm": 12.5,
+          "lambda_W_mK": 0.25,
+          "szerkezet": "belső burkolat"
+        },
+        {
+          "sorrend": 2,
+          "anyag": "Fa tartó",
+          "vastagsag_mm": 50,
+          "lambda_W_mK": 0.13,
+          "szerkezet": "válaszfal"
+        },
+        {
+          "sorrend": 3,
+          "anyag": "Ásványgyapot szigetelés",
+          "vastagsag_mm": 200,
+          "lambda_W_mK": 0.035,
+          "szerkezet": "szigetelés"
+        },
+        {
+          "sorrend": 4,
+          "anyag": "Fa tartó",
+          "vastagsag_mm": 50,
+          "lambda_W_mK": 0.13,
+          "szerkezet": "válaszfal"
+        },
+        {
+          "sorrend": 5,
+          "anyag": "Vízszigetelő lemez",
+          "vastagsag_mm": 2,
+          "lambda_W_mK": 0.23,
+          "szerkezet": "védőréteg"
+        },
+        {
+          "sorrend": 6,
+          "anyag": "Tetőzsindely",
+          "vastagsag_mm": 5,
+          "lambda_W_mK": 0.18,
+          "szerkezet": "külső burkolat"
+        }
+      ],
+      "ossz_vastagsag_mm": 319.5,
+      "U_ertek_W_m2K": 0.15,
+      "alkalmazas": ["új építés", "passzív ház"]
+    },
+    "kulso_fal_felujitott": {
+      "nev": "Külső fal - felújított épület",
+      "leiras": "Külső hőszigeteléssel felújított falszerkezet",
+      "retegek": [
+        {
+          "sorrend": 1,
+          "anyag": "Gipszkarton",
+          "vastagsag_mm": 12.5,
+          "lambda_W_mK": 0.25,
+          "szerkezet": "belső burkolat"
+        },
+        {
+          "sorrend": 2,
+          "anyag": "Tégla",
+          "vastagsag_mm": 380,
+          "lambda_W_mK": 0.60,
+          "szerkezet": "tehát hordozó"
+        },
+        {
+          "sorrend": 3,
+          "anyag": "EPS szigetelés",
+          "vastagsag_mm": 100,
+          "lambda_W_mK": 0.032,
+          "szerkezet": "külső szigetelés"
+        },
+        {
+          "sorrend": 4,
+          "anyag": "Diszperziós vakolat",
+          "vastagsag_mm": 5,
+          "lambda_W_mK": 0.70,
+          "szerkezet": "külső burkolat"
+        }
+      ],
+      "ossz_vastagsag_mm": 497.5,
+      "U_ertek_W_m2K": 0.28,
+      "alkalmazas": ["felújítás", "téglaház"]
+    },
+    "kulso_fal_regi": {
+      "nev": "Külső fal - régi épület",
+      "leiras": "Eredeti, szigetelés nélküli falszerkezet",
+      "retegek": [
+        {
+          "sorrend": 1,
+          "anyag": "Mészvakolat",
+          "vastagsag_mm": 15,
+          "lambda_W_mK": 0.70,
+          "szerkezet": "belső burkolat"
+        },
+        {
+          "sorrend": 2,
+          "anyag": "Tégla",
+          "vastagsag_mm": 380,
+          "lambda_W_mK": 0.80,
+          "szerkezet": "tehát hordozó"
+        },
+        {
+          "sorrend": 3,
+          "anyag": "Mészvakolat",
+          "vastagsag_mm": 20,
+          "lambda_W_mK": 0.70,
+          "szerkezet": "külső burkolat"
+        }
+      ],
+      "ossz_vastagsag_mm": 415,
+      "U_ertek_W_m2K": 1.45,
+      "alkalmazas": ["eredeti állapot", "történelmi épület"]
+    },
+    "belso_fal": {
+      "nev": "Belső fal",
+      "leiras": "Hőszigetelt belső válaszfal",
+      "retegek": [
+        {
+          "sorrend": 1,
+          "anyag": "Gipszkarton",
+          "vastagsag_mm": 12.5,
+          "lambda_W_mK": 0.25,
+          "szerkezet": "belső burkolat"
+        },
+        {
+          "sorrend": 2,
+          "anyag": "Ásványgyapot szigetelés",
+          "vastagsag_mm": 50,
+          "lambda_W_mK": 0.035,
+          "szerkezet": "szigetelés"
+        },
+        {
+          "sorrend": 3,
+          "anyag": "Gipszkarton",
+          "vastagsag_mm": 12.5,
+          "lambda_W_mK": 0.25,
+          "szerkezet": "külső burkolat"
+        }
+      ],
+      "ossz_vastagsag_mm": 75,
+      "U_ertek_W_m2K": 0.45,
+      "alkalmazas": ["belső fal", "válaszfal"]
+    }
+  },
+  "tetok": {
+    "laposteto_uj_epulet": {
+      "nev": "Lapostető - új épület",
+      "leiras": "Inverz lapostető magas hőszigeteléssel",
+      "retegek": [
+        {
+          "sorrend": 1,
+          "anyag": "Gipszkarton",
+          "vastagsag_mm": 12.5,
+          "lambda_W_mK": 0.25,
+          "szerkezet": "belső burkolat"
+        },
+        {
+          "sorrend": 2,
+          "anyag": "Fa tartó",
+          "vastagsag_mm": 50,
+          "lambda_W_mK": 0.13,
+          "szerkezet": "válaszfal"
+        },
+        {
+          "sorrend": 3,
+          "anyag": "Ásványgyapot szigetelés",
+          "vastagsag_mm": 250,
+          "lambda_W_mK": 0.035,
+          "szerkezet": "szigetelés"
+        },
+        {
+          "sorrend": 4,
+          "anyag": "Bitumenes lemez",
+          "vastagsag_mm": 4,
+          "lambda_W_mK": 0.23,
+          "szerkezet": "védőréteg"
+        },
+        {
+          "sorrend": 5,
+          "anyag": "Zúzottkő",
+          "vastagsag_mm": 50,
+          "lambda_W_mK": 0.50,
+          "szerkezet": "terhelő réteg"
+        }
+      ],
+      "ossz_vastagsag_mm": 366.5,
+      "U_ertek_W_m2K": 0.12,
+      "alkalmazas": ["lapostető", "új építés"]
+    },
+    "magasteto_uj_epulet": {
+      "nev": "Magastető - új épület",
+      "leiras": "Modern magastető szerkezet",
+      "retegek": [
+        {
+          "sorrend": 1,
+          "anyag": "Gipszkarton",
+          "vastagsag_mm": 12.5,
+          "lambda_W_mK": 0.25,
+          "szerkezet": "belső burkolat"
+        },
+        {
+          "sorrend": 2,
+          "anyag": "Fa tartó",
+          "vastagsag_mm": 50,
+          "lambda_W_mK": 0.13,
+          "szerkezet": "válaszfal"
+        },
+        {
+          "sorrend": 3,
+          "anyag": "Cellulóz szigetelés",
+          "vastagsag_mm": 300,
+          "lambda_W_mK": 0.039,
+          "szerkezet": "szigetelés"
+        },
+        {
+          "sorrend": 4,
+          "anyag": "Bitumenes lemez",
+          "vastagsag_mm": 4,
+          "lambda_W_mK": 0.23,
+          "szerkezet": "védőréteg"
+        },
+        {
+          "sorrend": 5,
+          "anyag": "Cserepek",
+          "vastagsag_mm": 20,
+          "lambda_W_mK": 0.80,
+          "szerkezet": "külső burkolat"
+        }
+      ],
+      "ossz_vastagsag_mm": 386.5,
+      "U_ertek_W_m2K": 0.11,
+      "alkalmazas": ["magastető", "új építés"]
+    },
+    "magasteto_felujitott": {
+      "nev": "Magastető - felújított épület",
+      "leiras": "Felújított magastető szigeteléssel",
+      "retegek": [
+        {
+          "sorrend": 1,
+          "anyag": "Mészvakolat",
+          "vastagsag_mm": 15,
+          "lambda_W_mK": 0.70,
+          "szerkezet": "belső burkolat"
+        },
+        {
+          "sorrend": 2,
+          "anyag": "Fa tartó",
+          "vastagsag_mm": 100,
+          "lambda_W_mK": 0.13,
+          "szerkezet": "válaszfal"
+        },
+        {
+          "sorrend": 3,
+          "anyag": "Ásványgyapot szigetelés",
+          "vastagsag_mm": 200,
+          "lambda_W_mK": 0.035,
+          "szerkezet": "szigetelés"
+        },
+        {
+          "sorrend": 4,
+          "anyag": "Bitumenes lemez",
+          "vastagsag_mm": 4,
+          "lambda_W_mK": 0.23,
+          "szerkezet": "védőréteg"
+        },
+        {
+          "sorrend": 5,
+          "anyag": "Cserepek",
+          "vastagsag_mm": 20,
+          "lambda_W_mK": 0.80,
+          "szerkezet": "külső burkolat"
+        }
+      ],
+      "ossz_vastagsag_mm": 339,
+      "U_ertek_W_m2K": 0.15,
+      "alkalmazas": ["magastető", "felújítás"]
+    }
+  },
+  "padlok": {
+    "padlo_futer_uj_epulet": {
+      "nev": "Padló - födém alatti",
+      "leiras": "Új épület födém alatti padló szigeteléssel",
+      "retegek": [
+        {
+          "sorrend": 1,
+          "anyag": "Padlólap",
+          "vastagsag_mm": 10,
+          "lambda_W_mK": 0.80,
+          "szerkezet": "burkolat"
+        },
+        {
+          "sorrend": 2,
+          "anyag": "Rakaszem",
+          "vastagsag_mm": 50,
+          "lambda_W_mK": 0.70,
+          "szerkezet": "rész"
+        },
+        {
+          "sorrend": 3,
+          "anyag": "XPS szigetelés",
+          "vastagsag_mm": 100,
+          "lambda_W_mK": 0.034,
+          "szerkezet": "szigetelés"
+        },
+        {
+          "sorrend": 4,
+          "anyag": "Vízszigetelő lemez",
+          "vastagsag_mm": 2,
+          "lambda_W_mK": 0.23,
+          "szerkezet": "védőréteg"
+        },
+        {
+          "sorrend": 5,
+          "anyag": "Beton",
+          "vastagsag_mm": 150,
+          "lambda_W_mK": 1.50,
+          "szerkezet": "tehát hordozó"
+        }
+      ],
+      "ossz_vastagsag_mm": 312,
+      "U_ertek_W_m2K": 0.28,
+      "alkalmazas": ["födém alatti", "új építés"]
+    },
+    "padlo_fold_uj_epulet": {
+      "nev": "Padló - föld feletti",
+      "leiras": "Új épület föld feletti padló szigeteléssel",
+      "retegek": [
+        {
+          "sorrend": 1,
+          "anyag": "Padlólap",
+          "vastagsag_mm": 10,
+          "lambda_W_mK": 0.80,
+          "szerkezet": "burkolat"
+        },
+        {
+          "sorrend": 2,
+          "anyag": "Rakaszem",
+          "vastagsag_mm": 50,
+          "lambda_W_mK": 0.70,
+          "szerkezet": "rész"
+        },
+        {
+          "sorrend": 3,
+          "anyag": "XPS szigetelés",
+          "vastagsag_mm": 80,
+          "lambda_W_mK": 0.034,
+          "szerkezet": "szigetelés"
+        },
+        {
+          "sorrend": 4,
+          "anyag": "Vízszigetelő lemez",
+          "vastagsag_mm": 2,
+          "lambda_W_mK": 0.23,
+          "szerkezet": "védőréteg"
+        },
+        {
+          "sorrend": 5,
+          "anyag": "Beton",
+          "vastagsag_mm": 100,
+          "lambda_W_mK": 1.50,
+          "szerkezet": "tehát hordozó"
+        },
+        {
+          "sorrend": 6,
+          "anyag": "Zúzottkő",
+          "vastagsag_mm": 100,
+          "lambda_W_mK": 0.50,
+          "szerkezet": "alapozás"
+        }
+      ],
+      "ossz_vastagsag_mm": 342,
+      "U_ertek_W_m2K": 0.32,
+      "alkalmazas": ["föld feletti", "új építés"]
+    }
+  },
+  "ablakok": {
+    "ablak_uj_epulet": {
+      "nev": "Ablak - új épület",
+      "leiras": "Háromrétegű, argon töltésű ablak",
+      "retegek": [
+        {
+          "sorrend": 1,
+          "anyag": "Üveg (4mm)",
+          "vastagsag_mm": 4,
+          "lambda_W_mK": 1.0,
+          "szerkezet": "külső üveg"
+        },
+        {
+          "sorrend": 2,
+          "anyag": "Argon (16mm)",
+          "vastagsag_mm": 16,
+          "lambda_W_mK": 0.017,
+          "szerkezet": "gáztér"
+        },
+        {
+          "sorrend": 3,
+          "anyag": "Üveg (4mm)",
+          "vastagsag_mm": 4,
+          "lambda_W_mK": 1.0,
+          "szerkezet": "középső üveg"
+        },
+        {
+          "sorrend": 4,
+          "anyag": "Argon (16mm)",
+          "vastagsag_mm": 16,
+          "lambda_W_mK": 0.017,
+          "szerkezet": "gáztér"
+        },
+        {
+          "sorrend": 5,
+          "anyag": "Üveg (4mm)",
+          "vastagsag_mm": 4,
+          "lambda_W_mK": 1.0,
+          "szerkezet": "belső üveg"
+        }
+      ],
+      "ossz_vastagsag_mm": 44,
+      "U_ertek_W_m2K": 0.7,
+      "g_tenyero": 0.5,
+      "alkalmazas": ["új építés", "passzív ház"]
+    },
+    "ablak_felujitott": {
+      "nev": "Ablak - felújított épület",
+      "leiras": "Kétrétegű, argon töltésű ablak",
+      "retegek": [
+        {
+          "sorrend": 1,
+          "anyag": "Üveg (4mm)",
+          "vastagsag_mm": 4,
+          "lambda_W_mK": 1.0,
+          "szerkezet": "külső üveg"
+        },
+        {
+          "sorrend": 2,
+          "anyag": "Argon (16mm)",
+          "vastagsag_mm": 16,
+          "lambda_W_mK": 0.017,
+          "szerkezet": "gáztér"
+        },
+        {
+          "sorrend": 3,
+          "anyag": "Üveg (4mm)",
+          "vastagsag_mm": 4,
+          "lambda_W_mK": 1.0,
+          "szerkezet": "belső üveg"
+        }
+      ],
+      "ossz_vastagsag_mm": 24,
+      "U_ertek_W_m2K": 1.1,
+      "g_tenyero": 0.6,
+      "alkalmazas": ["felújítás", "cseréje"]
+    },
+    "ablak_regi": {
+      "nev": "Ablak - régi épület",
+      "leiras": "Egyrétegű ablak",
+      "retegek": [
+        {
+          "sorrend": 1,
+          "anyag": "Üveg (4mm)",
+          "vastagsag_mm": 4,
+          "lambda_W_mK": 1.0,
+          "szerkezet": "üveg"
+        }
+      ],
+      "ossz_vastagsag_mm": 4,
+      "U_ertek_W_m2K": 5.7,
+      "g_tenyero": 0.85,
+      "alkalmazas": ["eredeti állapot", "történelmi épület"]
+    }
+  },
+  "ajtok": {
+    "bejarati_ajto_uj": {
+      "nev": "Bejárati ajtó - új",
+      "leiras": "Hőszigetelt bejárati ajtó",
+      "retegek": [
+        {
+          "sorrend": 1,
+          "anyag": "Fa burkolat",
+          "vastagsag_mm": 10,
+          "lambda_W_mK": 0.13,
+          "szerkezet": "külső burkolat"
+        },
+        {
+          "sorrend": 2,
+          "anyag": "PUR szigetelés",
+          "vastagsag_mm": 40,
+          "lambda_W_mK": 0.023,
+          "szerkezet": "szigetelés"
+        },
+        {
+          "sorrend": 3,
+          "anyag": "Fa burkolat",
+          "vastagsag_mm": 10,
+          "lambda_W_mK": 0.13,
+          "szerkezet": "belső burkolat"
+        }
+      ],
+      "ossz_vastagsag_mm": 60,
+      "U_ertek_W_m2K": 0.8,
+      "alkalmazas": ["bejárati ajtó", "új építés"]
+    },
+    "bejarati_ajto_regi": {
+      "nev": "Bejárati ajtó - régi",
+      "leiras": "Régi típusú bejárati ajtó",
+      "retegek": [
+        {
+          "sorrend": 1,
+          "anyag": "Fa",
+          "vastagsag_mm": 40,
+          "lambda_W_mK": 0.13,
+          "szerkezet": "ajtólap"
+        }
+      ],
+      "ossz_vastagsag_mm": 40,
+      "U_ertek_W_m2K": 2.5,
+      "alkalmazas": ["eredeti állapot", "régi épület"]
+    }
+  }
+}

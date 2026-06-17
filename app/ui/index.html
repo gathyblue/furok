@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HVAC előméretező</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body data-theme="dark">
+  <main class="shell">
+    <header class="header">
+      <div>
+        <p class="eyebrow">Hőszivattyús előméretezés</p>
+        <h1>HVAC Studio</h1>
+      </div>
+      <button id="theme-toggle" type="button" class="btn ghost">Világos</button>
+    </header>
+
+    <div class="layout">
+      <aside class="tips-panel">
+        <h2>Szakmai tippek</h2>
+        <ul id="pro-tips" class="tips-list"></ul>
+        <div id="ocr-insights" class="insight-box">Alaprajz elemzés után itt jelennek meg a felismert mezők.</div>
+      </aside>
+
+      <div class="main-col">
+        <form id="compact-form" class="form-grid">
+          <section class="panel">
+            <h2>Projekt</h2>
+            <label for="ugyfel-nev">Név</label>
+            <input id="ugyfel-nev" name="ugyfelNev" placeholder="pl. Kovács Péter">
+            <label for="ingatlan-cim">Cím</label>
+            <input id="ingatlan-cim" name="ingatlanCim" placeholder="pl. 1111 Budapest, Fő utca 12.">
+          </section>
+
+          <section class="panel">
+            <h2>Épület</h2>
+            <label for="holeado-tipus">Hőleadó (méretezési pont)</label>
+            <select id="holeado-tipus" name="holeadoTipus">
+              <option value="padlo">Padlófűtés — 35 °C előremenő</option>
+              <option value="radiator">Radiátor — 55 °C előremenő</option>
+            </select>
+            <label for="alapterulet">Alapterület (m²)</label>
+            <input id="alapterulet" name="alapterulet" type="number" min="1" step="0.1" value="100">
+            <label for="belmagassag">Belmagasság (m)</label>
+            <input id="belmagassag" name="belmagassag" type="number" min="1" step="0.1" value="2.7">
+            <label for="hmv-arany">HMV arány (%)</label>
+            <input id="hmv-arany" name="hmvArany" type="number" min="0" max="100" value="20">
+            <label for="eves-gaz">Éves gáz (m³, opcionális)</label>
+            <input id="eves-gaz" name="evesGaz" type="number" min="0" step="1" placeholder="pl. 1400">
+          </section>
+
+          <section class="panel">
+            <h2>Hőtechnika</h2>
+            <button type="button" id="open-hotechnikai" class="btn ghost">🔧 Részletes hőtechnikai számítás (WinWatt/Auricon szint)</button>
+            <span class="label">Szigetelés</span>
+            <div class="seg">
+              <label class="seg-btn"><input type="radio" name="szigeteles" value="0" checked><span>nincs</span></label>
+              <label class="seg-btn"><input type="radio" name="szigeteles" value="5"><span>5 cm</span></label>
+              <label class="seg-btn"><input type="radio" name="szigeteles" value="10"><span>10 cm</span></label>
+              <label class="seg-btn"><input type="radio" name="szigeteles" value="15"><span>15 cm</span></label>
+              <label class="seg-btn"><input type="radio" name="szigeteles" value="20"><span>20 cm</span></label>
+            </div>
+            <label for="fajlagos-hoveszt">q — fajlagos hőveszteség (W/m³K)</label>
+            <input id="fajlagos-hoveszt" name="fajlagosHovesztes" type="number" step="0.01" value="0.38">
+            <label for="infiltracio">Infiltráció n (1/h)</label>
+            <input id="infiltracio" name="infiltracio" type="number" step="0.01" value="0.5">
+            <label for="delta-t">ΔT tervezési (K)</label>
+            <input id="delta-t" name="deltaT" type="number" step="1" value="35">
+            <label for="falszerkezet">Falszerkezet (OCR)</label>
+            <input id="falszerkezet" name="falszerkezet" readonly placeholder="Alaprajzból">
+          </section>
+
+          <section class="panel panel-wide">
+            <h2>Alaprajz</h2>
+            <input id="alaprajz-file" type="file" accept="image/*,.pdf">
+            <p class="muted">Feltöltéskor automatikus elemzés: terület, magasság, q, n, szigetelés, helyiségek.</p>
+            <button type="button" id="analyze-plan" class="btn ghost">Elemzés újra</button>
+            <div id="ocr-status" class="muted">Várakozás fájlra…</div>
+            <div id="plan-preview" class="plan-preview hidden"></div>
+          </section>
+        </form>
+
+        <section class="hero-metrics" id="hero-metrics">
+          <div class="metric primary">
+            <span class="metric-label">Tervezési hőigény</span>
+            <strong id="metric-design">— kW</strong>
+          </div>
+          <div class="metric">
+            <span class="metric-label">Hőleadó</span>
+            <strong id="metric-emitter">—</strong>
+          </div>
+          <div class="metric">
+            <span class="metric-label">Fűtött térfogat</span>
+            <strong id="metric-volume">— m³</strong>
+          </div>
+          <button type="button" id="calc-all" class="btn primary">Számítás</button>
+        </section>
+
+        <section class="panel">
+          <h2>Hőigény — 3 módszer</h2>
+          <div id="results" class="results-row"></div>
+        </section>
+
+        <section class="panel">
+          <h2>Készülékajánlók <span class="muted">(kiválasztható)</span></h2>
+          <div id="recommendations" class="rec-grid"></div>
+          <p id="selected-device" class="selected-line">Nincs kiválasztott modell.</p>
+        </section>
+
+        <section class="panel">
+          <h2>Automatikus visszaellenőrzés</h2>
+          <div id="quality-check" class="quality-box"></div>
+        </section>
+      </div>
+    </div>
+  </main>
+  <script src="./heat-pumps-db.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+{
+  "description": "Hőszivattyú katalógus – javított méretskála",
+  "scope_kw": "4-16",
+  "corrections": [
+    "Panasonic M-Gen: nincs 7 kW",
+    "Midea Nature: nincs 7 kW",
+    "Fisher AquaNova: nincs 9 kW",
+    "Panasonic K-Gen T-Cap: kiemelt család"
+  ],
+  "families": [
+    { "brand": "Panasonic", "series": "M-Gen", "sizes_kw": [5, 9, 12, 16], "featured": false },
+    { "brand": "Panasonic", "series": "K-Gen", "sizes_kw": [5, 7, 9, 12, 16], "featured": false },
+    { "brand": "Panasonic", "series": "K-Gen T-Cap", "sizes_kw": [5, 7, 9, 12, 16], "featured": true },
+    { "brand": "Midea", "series": "Nature", "sizes_kw": [4, 6, 8, 10, 12, 14, 16], "featured": false },
+    { "brand": "Midea", "series": "M-Thermal R290", "sizes_kw": [5, 8, 10, 12, 14, 16], "featured": false },
+    { "brand": "Fisher", "series": "AquaNova", "sizes_kw": [5, 7, 8, 10, 12, 14, 16], "featured": false }
+  ],
+  "outside_temperatures_c": [-7, -10, -15],
+  "supply_temperatures_c": [35, 55]
+}

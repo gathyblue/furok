@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hőtechnikai Számítás - WinWatt/Auricon Szint</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🏠 Hőtechnikai Számítás</h1>
+            <p class="subtitle">MSZ EN 12831-1:2017 szabvány szerinti hőszükséglet számítás</p>
+        </header>
+
+        <nav class="tabs">
+            <button class="tab active" data-tab="epulet">📋 Épület Adatok</button>
+            <button class="tab" data-tab="helyisegek">🚪 Helyiségek</button>
+            <button class="tab" data-tab="szerkezetek">🧱 Szerkezetek</button>
+            <button class="tab" data-tab="szamitas">🔢 Számítás</button>
+            <button class="tab" data-tab="tanusitvany">📄 Tanúsítvány</button>
+        </nav>
+
+        <!-- Épület Adatok Tab -->
+        <div id="epulet" class="tab-content active">
+            <div class="card">
+                <h2>Épület Alapadatai</h2>
+                <form id="epuletForm">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Épület neve</label>
+                            <input type="text" id="epuletNev" placeholder="Családi ház">
+                        </div>
+                        <div class="form-group">
+                            <label>Cím</label>
+                            <input type="text" id="epuletCim" placeholder="Budapest, Fő utca 1.">
+                        </div>
+                        <div class="form-group">
+                            <label>Építési mód</label>
+                            <select id="epitesiMod">
+                                <option value="új építés">Új építés</option>
+                                <option value="felújítás">Felújítás</option>
+                                <option value="eredeti">Eredeti állapot</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Épület típus</label>
+                            <select id="epuletTipus">
+                                <option value="lakóépület">Lakóépület</option>
+                                <option value="irodaépület">Irodaépület</option>
+                                <option value="középület">Középület</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Fűtési rendszer</label>
+                            <select id="futesiRendszer">
+                                <option value="hőszivattyú">Hőszivattyú</option>
+                                <option value="gázkazán">Gázkazán</option>
+                                <option value="távhő">Távhő</option>
+                                <option value="fa">Fa</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Szellőztetés típus</label>
+                            <select id="szelloztesTipus">
+                                <option value="természetes">Természetes</option>
+                                <option value="mechanikus">Mechanikus</option>
+                                <option value="hővisszanyerős">Hővisszanyerős</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <h3>Klíma Adatok</h3>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Méretezési külső hőmérséklet (°C)</label>
+                            <input type="number" id="meretezesiKulsoHomerseklet" value="-12">
+                        </div>
+                        <div class="form-group">
+                            <label>Belső hőmérséklet (°C)</label>
+                            <input type="number" id="belsoHomerseklet" value="20">
+                        </div>
+                        <div class="form-group">
+                            <label>Hőnyereség tényező</label>
+                            <input type="number" id="honyeresegTenyero" value="0.1" step="0.01" min="0" max="1">
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary">💾 Mentés</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Helyiségek Tab -->
+        <div id="helyisegek" class="tab-content">
+            <div class="card">
+                <h2>Helyiségek</h2>
+                <button id="ujHelyisegBtn" class="btn btn-secondary">➕ Új helyiség</button>
+                
+                <div id="helyisegekList" class="list-container">
+                    <!-- Helyiségek dinamikusan -->
+                </div>
+                
+                <div id="ujHelyisegForm" class="modal hidden">
+                    <h3>Új Helyiség</h3>
+                    <form id="helyisegForm">
+                        <div class="form-group">
+                            <label>Helyiség neve</label>
+                            <input type="text" id="helyisegNev" placeholder="Nappali">
+                        </div>
+                        <div class="form-group">
+                            <label>Terület (m²)</label>
+                            <input type="number" id="helyisegTerulet" placeholder="35.0" step="0.1">
+                        </div>
+                        <div class="form-group">
+                            <label>Magasság (m)</label>
+                            <input type="number" id="helyisegMagassag" value="2.8" step="0.1">
+                        </div>
+                        <div class="form-group">
+                            <label>Fűtési hőmérséklet (°C)</label>
+                            <input type="number" id="helyisegFutesiHomerseklet" value="20">
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary">✓ Mentés</button>
+                            <button type="button" class="btn btn-secondary" id="cancelHelyiseg">✗ Mégse</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Szerkezetek Tab -->
+        <div id="szerkezetek" class="tab-content">
+            <div class="card">
+                <h2>Szerkezetek és Rétegek</h2>
+                
+                <div class="szerkezet-fa">
+                    <div class="szerkezet-kategoria">
+                        <h3>🧱 Falak</h3>
+                        <div id="falakList" class="szerkezet-list"></div>
+                    </div>
+                    
+                    <div class="szerkezet-kategoria">
+                        <h3>🏠 Tetők</h3>
+                        <div id="etokList" class="szerkezet-list"></div>
+                    </div>
+                    
+                    <div class="szerkezet-kategoria">
+                        <h3>📐 Padlók</h3>
+                        <div id="padlokList" class="szerkezet-list"></div>
+                    </div>
+                    
+                    <div class="szerkezet-kategoria">
+                        <h3>🪟 Ablakok</h3>
+                        <div id="ablakokList" class="szerkezet-list"></div>
+                    </div>
+                    
+                    <div class="szerkezet-kategoria">
+                        <h3>🚪 Ajtók</h3>
+                        <div id="ajtokList" class="szerkezet-list"></div>
+                    </div>
+                </div>
+                
+                <button id="ujSzerkezetBtn" class="btn btn-secondary">➕ Egyedi szerkezet</button>
+            </div>
+            
+            <!-- Réteg Szerkesztő Modal -->
+            <div id="retegSzerkesztoModal" class="modal hidden">
+                <h3>Réteg Szerkesztő</h3>
+                <div id="szerkezetInfo" class="szerkezet-info"></div>
+                
+                <div id="retekList" class="retek-list"></div>
+                
+                <button id="ujRetegBtn" class="btn btn-secondary">➕ Új réteg</button>
+                
+                <div id="ujRetegForm" class="hidden">
+                    <h4>Új Réteg</h4>
+                    <form id="retegForm">
+                        <div class="form-group">
+                            <label>Sorrend</label>
+                            <input type="number" id="retegSorrend" min="1">
+                        </div>
+                        <div class="form-group">
+                            <label>Anyag</label>
+                            <input type="text" id="retegAnyag" placeholder="Ásványgyapot szigetelés">
+                        </div>
+                        <div class="form-group">
+                            <label>Vastagság (mm)</label>
+                            <input type="number" id="retegVastagsag" step="1">
+                        </div>
+                        <div class="form-group">
+                            <label>Lambda (W/m·K)</label>
+                            <input type="number" id="retegLambda" step="0.001">
+                        </div>
+                        <div class="form-group">
+                            <label>Szerkezet</label>
+                            <select id="retegSzerkezet">
+                                <option value="belső burkolat">Belső burkolat</option>
+                                <option value="válaszfal">Válaszfal</option>
+                                <option value="szigetelés">Szigetelés</option>
+                                <option value="védőréteg">Védőréteg</option>
+                                <option value="külső burkolat">Külső burkolat</option>
+                                <option value="tehát hordozó">Tehát hordozó</option>
+                            </select>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary">✓ Hozzáadás</button>
+                            <button type="button" class="btn btn-secondary" id="cancelReteg">✗ Mégse</button>
+                        </div>
+                    </form>
+                </div>
+                
+                <div class="form-actions">
+                    <button class="btn btn-primary" id="mentesSzerkezet">💾 Szerkezet mentése</button>
+                    <button class="btn btn-secondary" id="bezaraSzerkeszto">✗ Bezárás</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Számítás Tab -->
+        <div id="szamitas" class="tab-content">
+            <div class="card">
+                <h2>Hőszükséglet Számítás</h2>
+                
+                <div class="szamitas-params">
+                    <h3>Számítási Paraméterek</h3>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Számítási mód</label>
+                            <select id="szamitasMod">
+                                <option value="epulet_szint">Épület szintű</option>
+                                <option value="helyiseg_szint">Helyiségenkénti</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Helyiség (ha helyiségenkénti)</label>
+                            <select id="szamitasHelyiseg">
+                                <option value="">-- Válassz helyiséget --</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <button id="szamitasBtn" class="btn btn-primary">🔢 Számítás indítása</button>
+                </div>
+                
+                <div id="szamitasEredmeny" class="eredmeny hidden">
+                    <h3>Eredmények</h3>
+                    <div class="eredmeny-grid">
+                        <div class="eredmeny-card">
+                            <h4>Összes fűtési hőszükséglet</h4>
+                            <p class="eredmeny-ertek" id="osszHoszukselet">0 W</p>
+                        </div>
+                        <div class="eredmeny-card">
+                            <h4>Transzmissziós hőveszteség</h4>
+                            <p class="eredmeny-ertek" id="transzmissziosHoveszteseg">0 W</p>
+                        </div>
+                        <div class="eredmeny-card">
+                            <h4>Ventilációs hőveszteség</h4>
+                            <p class="eredmeny-ertek" id="ventilaciosHoveszteseg">0 W</p>
+                        </div>
+                        <div class="eredmeny-card">
+                            <h4>Fajlagos hőszükséglet</h4>
+                            <p class="eredmeny-ertek" id="fajlagosHoszukselet">0 W/m²</p>
+                        </div>
+                    </div>
+                    
+                    <div id="helyisegEredmenyek" class="helyiseg-eredmenyek hidden">
+                        <h4>Helyiségenkénti eredmények</h4>
+                        <table id="helyisegTabla">
+                            <thead>
+                                <tr>
+                                    <th>Helyiség</th>
+                                    <th>Terület (m²)</th>
+                                    <th>Transzmissziós (W)</th>
+                                    <th>Ventilációs (W)</th>
+                                    <th>Összes (W)</th>
+                                    <th>W/m²</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                    
+                    <button id="exportSzamitas" class="btn btn-secondary">📄 Exportálás</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tanúsítvány Tab -->
+        <div id="tanusitvany" class="tab-content">
+            <div class="card">
+                <h2>Épületenergetikai Tanúsítvány</h2>
+                
+                <div class="tanusitvany-params">
+                    <h3>Energetikai Adatok</h3>
+                    <form id="tanusitvanyForm">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label>Fűtési energiafogyasztás (kWh/év)</label>
+                                <input type="number" id="futesiEnergia" step="1">
+                            </div>
+                            <div class="form-group">
+                                <label>Használati melegvíz energiafogyasztás (kWh/év)</label>
+                                <input type="number" id="hmwEnergia" step="1">
+                            </div>
+                            <div class="form-group">
+                                <label>Hűtési energiafogyasztás (kWh/év)</label>
+                                <input type="number" id="hutesiEnergia" step="1" value="0">
+                            </div>
+                            <div class="form-group">
+                                <label>Villamos energiafogyasztás (kWh/év)</label>
+                                <input type="number" id="villamosEnergia" step="1">
+                            </div>
+                            <div class="form-group">
+                                <label>Megújuló energia rész (%)</label>
+                                <input type="number" id="megujuloEnergia" step="1" min="0" max="100">
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Tanúsító neve</label>
+                            <input type="text" id="tanusitoNev" placeholder="Kovács János">
+                        </div>
+                        <div class="form-group">
+                            <label>Tanúsító engedély szám</label>
+                            <input type="text" id="tanusitoEngedely" placeholder="HET-123456">
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary">📄 Tanúsítvány generálása</button>
+                    </form>
+                </div>
+                
+                <div id="tanusitvanyEredmeny" class="eredmeny hidden">
+                    <h3>Tanúsítvány Eredmény</h3>
+                    <div class="tanusitvany-card">
+                        <div class="tanusitvany-header">
+                            <h4 id="tanusitvanyOsztaly">A</h4>
+                            <p id="tanusitvanySzam">HET-2024-0001</p>
+                        </div>
+                        <div class="tanusitvany-body">
+                            <p><strong>Épület:</strong> <span id="tanusitvanyEpulet">-</span></p>
+                            <p><strong>Brutto terület:</strong> <span id="tanusitvanyTerulet">-</span> m²</p>
+                            <p><strong>Fajlagos energiafogyasztás:</strong> <span id="tanusitvanyFajlagos">-</span> kWh/(m²·év)</p>
+                            <p><strong>Összes CO₂ kibocsátás:</strong> <span id="tanusitvanyCO2">-</span> kg/év</p>
+                            <p><strong>Kiadás dátuma:</strong> <span id="tanusitvanyDatum">-</span></p>
+                            <p><strong>Érvényesség vége:</strong> <span id="tanusitvanyErvenyesseg">-</span></p>
+                        </div>
+                    </div>
+                    
+                    <button id="exportTanusitvany" class="btn btn-secondary">📥 JSON Export</button>
+                    <button id="pdfTanusitvany" class="btn btn-secondary">📄 PDF Export</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="hotechnikai_ui.js"></script>
+</body>
+</html>
