@@ -7,7 +7,7 @@
         {
           "sorrend": 1,
           "anyag": "Gipszkarton",
-      "vastagsag_mm": 12.5,
+          "vastagsag_mm": 12.5,
           "lambda_W_mK": 0.25,
           "szerkezet": "belső burkolat"
         },
@@ -67,7 +67,7 @@
           "anyag": "Tégla",
           "vastagsag_mm": 380,
           "lambda_W_mK": 0.60,
-          "szerkezet": "tehát hordozó"
+          "szerkezet": "teherhordozó"
         },
         {
           "sorrend": 3,
@@ -104,7 +104,7 @@
           "anyag": "Tégla",
           "vastagsag_mm": 380,
           "lambda_W_mK": 0.80,
-          "szerkezet": "tehát hordozó"
+          "szerkezet": "teherhordozó"
         },
         {
           "sorrend": 3,
@@ -321,7 +321,7 @@
           "anyag": "Beton",
           "vastagsag_mm": 150,
           "lambda_W_mK": 1.50,
-          "szerkezet": "tehát hordozó"
+          "szerkezet": "teherhordozó"
         }
       ],
       "ossz_vastagsag_mm": 312,
@@ -365,7 +365,7 @@
           "anyag": "Beton",
           "vastagsag_mm": 100,
           "lambda_W_mK": 1.50,
-          "szerkezet": "tehát hordozó"
+          "szerkezet": "teherhordozó"
         },
         {
           "sorrend": 6,
@@ -455,7 +455,7 @@
       "ossz_vastagsag_mm": 24,
       "U_ertek_W_m2K": 1.1,
       "g_tenyero": 0.6,
-      "alkalmazas": ["felújítás", "cseréje"]
+      "alkalmazas": ["felújítás", "csere"]
     },
     "ablak_regi": {
       "nev": "Ablak - régi épület",

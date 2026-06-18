@@ -284,6 +284,10 @@ select:focus {
   color: var(--muted);
 }
 
+.result-tile.panel-wide {
+  grid-column: 1 / -1;
+}
+
 .rec-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
@@ -386,6 +390,22 @@ select:focus {
   display: none;
 }
 
+.u-value-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 10px;
+  padding: 8px 10px;
+  background: var(--surface-2);
+  border-radius: 4px;
+  font-size: 13px;
+}
+
+.u-value-row strong {
+  font-size: 1.1rem;
+  color: var(--highlight);
+}
+
 @media (max-width: 960px) {
   .layout {
     grid-template-columns: 1fr;
@@ -407,3 +427,80 @@ select:focus {
     grid-template-columns: 1fr;
   }
 }
+
+/* -- Schematic panel -- */
+.schematic-controls {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  align-items: end;
+  margin-bottom: 14px;
+}
+
+.schematic-controls label {
+  margin-top: 0;
+}
+
+.schematic-controls select {
+  cursor: pointer;
+}
+
+.schematic-container {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 12px;
+  overflow: auto;
+  min-height: 200px;
+  margin-bottom: 8px;
+}
+
+body[data-theme="dark"] .schematic-container {
+  background: #0a0a0a;
+}
+
+.schematic-container svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.schematic-legend {
+  font-size: 12px;
+  margin-bottom: 10px;
+}
+
+.schematic-sizing {
+  margin-bottom: 10px;
+}
+
+.schematic-actions {
+  display: flex;
+  gap: 8px;
+}
+
+/* -- Print styles -- */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #schematic-panel,
+  #schematic-panel * {
+    visibility: visible;
+  }
+  #schematic-panel {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    margin: 0;
+    padding: 10mm;
+    border: none;
+    background: #fff;
+  }
+  .schematic-controls,
+  .schematic-actions {
+    display: none;
+  }
+}
+

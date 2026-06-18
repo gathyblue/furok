@@ -20,7 +20,7 @@
       <aside class="tips-panel">
         <h2>Szakmai tippek</h2>
         <ul id="pro-tips" class="tips-list"></ul>
-        <div id="ocr-insights" class="insight-box">Alaprajz elemzés után itt jelennek meg a felismert mezők.</div>
+
       </aside>
 
       <div class="main-col">
@@ -52,7 +52,6 @@
 
           <section class="panel">
             <h2>Hőtechnika</h2>
-            <button type="button" id="open-hotechnikai" class="btn ghost">🔧 Részletes hőtechnikai számítás (WinWatt/Auricon szint)</button>
             <span class="label">Szigetelés</span>
             <div class="seg">
               <label class="seg-btn"><input type="radio" name="szigeteles" value="0" checked><span>nincs</span></label>
@@ -61,23 +60,52 @@
               <label class="seg-btn"><input type="radio" name="szigeteles" value="15"><span>15 cm</span></label>
               <label class="seg-btn"><input type="radio" name="szigeteles" value="20"><span>20 cm</span></label>
             </div>
+            <label for="falszerkezet">Falszerkezet</label>
+            <select id="falszerkezet" name="falszerkezet"></select>
+            <div class="u-value-row">
+              <span class="label">Számított U-érték</span>
+              <strong id="u-value-display">— W/m²K</strong>
+            </div>
             <label for="fajlagos-hoveszt">q — fajlagos hőveszteség (W/m³K)</label>
             <input id="fajlagos-hoveszt" name="fajlagosHovesztes" type="number" step="0.01" value="0.38">
             <label for="infiltracio">Infiltráció n (1/h)</label>
             <input id="infiltracio" name="infiltracio" type="number" step="0.01" value="0.5">
             <label for="delta-t">ΔT tervezési (K)</label>
             <input id="delta-t" name="deltaT" type="number" step="1" value="35">
-            <label for="falszerkezet">Falszerkezet (OCR)</label>
-            <input id="falszerkezet" name="falszerkezet" readonly placeholder="Alaprajzból">
+            <label for="falszerkezet-ocr">Falszerkezet (OCR)</label>
+            <input id="falszerkezet-ocr" name="falszerkezetOcr" readonly placeholder="Alaprajzból">
           </section>
 
-          <section class="panel panel-wide">
-            <h2>Alaprajz</h2>
-            <input id="alaprajz-file" type="file" accept="image/*,.pdf">
-            <p class="muted">Feltöltéskor automatikus elemzés: terület, magasság, q, n, szigetelés, helyiségek.</p>
-            <button type="button" id="analyze-plan" class="btn ghost">Elemzés újra</button>
-            <div id="ocr-status" class="muted">Várakozás fájlra…</div>
-            <div id="plan-preview" class="plan-preview hidden"></div>
+          <section class="panel panel-wide" id="schematic-panel">
+            <h2>Kapcsolási rajz</h2>
+            <div class="schematic-controls">
+              <label for="hmv-type">HMV típus</label>
+              <select id="hmv-type" name="hmvType">
+                <option value="coil">Belső csőkígyós HMV tároló</option>
+                <option value="hx">Külső lemezes hőcserélő</option>
+                <option value="none">Nincs HMV</option>
+              </select>
+              <label for="buffer-type">Puffer kapcsolás</label>
+              <select id="buffer-type" name="bufferType">
+                <option value="none">Nincs puffer</option>
+                <option value="separator">Hidrováltó + puffer visszatérő</option>
+                <option value="hx">Hőcserélő + puffer visszatérő</option>
+                <option value="4port">4-csonkos puffer</option>
+              </select>
+              <label>Fűtési körök</label>
+              <div class="seg" id="circuit-types">
+                <label class="seg-btn"><input type="checkbox" name="circuits" value="padlo" checked><span>Padló</span></label>
+                <label class="seg-btn"><input type="checkbox" name="circuits" value="radiator"><span>Radiátor</span></label>
+                <label class="seg-btn"><input type="checkbox" name="circuits" value="fcu"><span>Fan-Coil</span></label>
+              </div>
+            </div>
+            <div id="schematic-container" class="schematic-container"></div>
+            <div id="schematic-legend" class="schematic-legend"></div>
+            <div id="schematic-sizing" class="schematic-sizing"></div>
+            <div class="schematic-actions">
+              <button type="button" id="download-svg" class="btn ghost">SVG letöltés</button>
+              <button type="button" id="print-svg" class="btn ghost">Nyomtatás</button>
+            </div>
           </section>
         </form>
 
@@ -116,6 +144,8 @@
     </div>
   </main>
   <script src="./heat-pumps-db.js"></script>
+  <script src="./hotechnikai.js"></script>
+  <script src="./schematics.js"></script>
   <script src="./app.js"></script>
 </body>
 </html>

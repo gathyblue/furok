@@ -121,7 +121,7 @@ async function betoltSzerkezetek() {
 }
 
 function renderSzerkezetek() {
-    const kategoriak = ['falak', 'etok', 'padlok', 'ablakok', 'ajtok'];
+    const kategoriak = ['falak', 'tetok', 'padlok', 'ablakok', 'ajtok'];
     
     kategoriak.forEach(kategoria => {
         const container = document.getElementById(kategoria + 'List');
